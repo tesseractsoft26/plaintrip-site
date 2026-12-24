@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainTrip — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #F8F7F5;
+      --surface: #FFFFFF;
+      --text: #1F2937;
+      --muted: #4B5563;
+      --primary: #1B4965;
+      --accent: #2A9D8F;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .meta {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .summary-box {
+      background: #F0F7F6;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 20px 0 28px;
+    }
+    .summary-box strong {
+      color: var(--primary);
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+    p { margin: 0 0 12px; }
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 8px; }
+    a { color: var(--primary); }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 18px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="./index.html">PlainTrip by TesseractSoft</a>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 23, 2026 &middot; App Package: <code>com.tesseractsoft.plaintrip</code></p>
+    </header>
+
+    <div class="summary-box">
+      <strong>Plain-English Summary:</strong> PlainTrip is an offline-first road trip planner.
+      We do <strong>not</strong> require user accounts, do <strong>not</strong> run tracking or advertising SDKs,
+      and do <strong>not</strong> collect, store, sell, or share your itineraries or personal data on TesseractSoft servers.
+      Your trip files stay locally on your device in plain <code>.csv</code> format.
+    </div>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>
+      All data you enter into PlainTrip—including trip names, dates, stops, places to sleep, notes,
+      optional home address, app settings (units and language), and cached offline photos, maps, or weather—is
+      stored exclusively on your device:
+    </p>
+    <ul>
+      <li><strong>Trip Files (<code>.csv</code>):</strong> Saved in private app storage or a folder you explicitly choose via Android's Storage Access Framework (SAF). PlainTrip does not request broad device storage permissions.</li>
+      <li><strong>Home Address (Optional):</strong> Used only to prefill trip start/end locations and stored strictly locally in private app preferences. It is never uploaded to TesseractSoft.</li>
+      <li><strong>User-Initiated Sharing &amp; Exports:</strong> If you choose to share a <code>.csv</code> file, printable <code>.pdf</code> travel book, or offline QR code, that transfer happens directly through the sharing method or device you choose.</li>
+    </ul>
+
+    <h2>2. Camera Permission (Offline QR Code Scanning)</h2>
+    <p>
+      PlainTrip requests the Android <code>CAMERA</code> permission solely when you open the built-in QR Scanner
+      to import a trip shared from another device.
+    </p>
+    <ul>
+      <li>Camera frames are processed strictly <strong>on-device</strong> using on-device barcode scanning (Google ML Kit Barcode Scanning).</li>
+      <li>PlainTrip never captures, stores, or transmits photos or video from your camera.</li>
+      <li>You can deny camera permission and still use all other features of PlainTrip.</li>
+    </ul>
+
+    <h2>3. Optional Online Services &amp; Full Offline Mode</h2>
+    <p>
+      PlainTrip includes a <strong>Full Offline Mode</strong> toggle in Settings. When Full Offline Mode is enabled,
+      the app blocks all outgoing network requests.
+    </p>
+    <p>
+      When your device is connected to the internet and Full Offline Mode is turned off, PlainTrip may send minimal
+      requests to the following third-party services strictly to provide requested features:
+    </p>
+    <ul>
+      <li>
+        <strong>Google Maps Platform (Places API &amp; Maps Static API):</strong>
+        When you search for a place, view place details (address, opening hours, phone number, photos), or generate a
+        static route overview map, your search text or selected coordinates are sent to Google Maps Platform.
+        If you enter a custom Google Maps API key (BYOK), it is stored locally on your device.
+        See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+      </li>
+      <li>
+        <strong>Open-Meteo Weather API:</strong>
+        To display weather forecasts for your nightly stays, PlainTrip sends only the geographic coordinates
+        (latitude/longitude) and scheduled trip dates to Open-Meteo. No personal identifiers or account data are sent.
+        See <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo Terms</a>.
+      </li>
+      <li>
+        <strong>Firebase Remote Config (Google LLC):</strong>
+        Used solely to read a single non-personal service configuration flag (<code>enable_google_maps_api</code>)
+        so the app can gracefully switch to free local geocoding if shared map service quota is paused.
+        Firebase Remote Config uses a standard Firebase Installation ID and basic technical connection metadata
+        to deliver this configuration.
+        See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a>.
+      </li>
+    </ul>
+
+    <h2>4. External Apps (Maps &amp; Phone Dialer)</h2>
+    <p>
+      When you tap a map button or phone number inside PlainTrip, Android opens your chosen external Maps app or
+      Phone dialer (<code>ACTION_DIAL</code>) pre-filled with that destination or number. PlainTrip does not place
+      phone calls automatically and does not access your contacts, call logs, or background GPS location.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      Because TesseractSoft does not store your data on any remote server, you have complete control over your data
+      at all times. You can delete any trip by removing its <code>.csv</code> file from your device, reset all app
+      preferences by clearing app data in Android Settings, or remove everything by uninstalling PlainTrip.
+    </p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      PlainTrip does not knowingly collect any personal information from children under 13 (or the applicable age of
+      digital consent in your jurisdiction).
+    </p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy if PlainTrip adds new features or services. Any updates will be posted on
+      this page with an updated effective date.
+    </p>
+
+    <h2>8. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy or PlainTrip, please contact us at:<br />
+      <strong>TesseractSoft</strong> &middot;
+      <a href="mailto:tesseractsoft26@gmail.com">tesseractsoft26@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 TesseractSoft. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
