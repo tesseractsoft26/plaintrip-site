@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainTrip — Open CSV Format Specification (for AI Agents &amp; Tools)</title>
+  <meta name="description" content="Official PlainTrip (.csv) itinerary specification for AI agents, LLMs, spreadsheets, and automation tools." />
+  <style>
+    :root {
+      --bg: #F8F7F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F4F6;
+      --text: #1F2937;
+      --muted: #4B5563;
+      --primary: #1B4965;
+      --accent: #2A9D8F;
+      --warn-bg: #FEF3C7;
+      --warn-border: #D97706;
+      --code-bg: #111827;
+      --code-text: #F9FAFB;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .meta {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 1.3rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--primary); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: #0F172A;
+    }
+    .callout {
+      background: #F0F7F6;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 18px 0 24px;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 18px 0 24px;
+    }
+    .code-wrap {
+      position: relative;
+      margin: 12px 0 20px;
+    }
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #F9FAFB;
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge-req {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #1E40AF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .badge-rec {
+      display: inline-block;
+      background: #D1FAE5;
+      color: #065F46;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .badge-opt {
+      display: inline-block;
+      background: #F3F4F6;
+      color: #4B5563;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      main { padding: 24px 16px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="./index.html">&larr; PlainTrip by TesseractSoft</a>
+      <h1>PlainTrip Open CSV Specification</h1>
+      <p class="meta">Schema Version: <code>v2.1</code> &middot; Encoding: <code>UTF-8</code> &middot; Format: 32-column RFC 4180 CSV &middot; Compatible with PlainTrip for Android (<code>com.tesseractsoft.plaintrip</code>)</p>
+    </header>
+
+    <div class="callout">
+      <strong>For AI Agents &amp; LLMs:</strong> This page defines the exact <code>.csv</code> file format read by the
+      <strong>PlainTrip</strong> Android app. Any trip generated following these rules can be saved as
+      <code>&lt;TripTitle&gt;.csv</code> and opened directly in PlainTrip via <em>Open Trip (.csv)</em> or placed in the user's PlainTrip folder.
+    </div>
+
+    <h2>1. Quick Rules for Generating Valid PlainTrip CSV Files</h2>
+    <ol>
+      <li><strong>Encoding &amp; Filename:</strong> Save as plain <strong>UTF-8</strong> (no BOM needed) with a <code>.csv</code> extension. Use a clean filename matching <code>TripTitle</code> (avoid <code>/ \ : * ? " &lt; &gt; |</code>).</li>
+      <li><strong>Exact 32 Columns (Header Row Required):</strong> Row 1 MUST be the exact 32-column header shown below. Every data row MUST contain all 32 comma-separated fields (leave unused optional fields empty).</li>
+      <li><strong>Strictly One Physical Line Per Row:</strong> Do <strong>not</strong> place literal newline characters (<code>\n</code> or <code>\r</code>) inside quoted text fields. Use spaces, semicolons (<code>;</code>), or pipes (<code>|</code>) instead of line breaks in notes.</li>
+      <li><strong>RFC 4180 Quoting:</strong> Always wrap any field containing a comma (<code>,</code>) or double quote (<code>"</code>) in double quotes (<code>"..."</code>), and escape internal double quotes by doubling them (<code>""</code>). Street addresses almost always contain commas and MUST be quoted.</li>
+      <li><strong>Denormalized Trip Header Columns:</strong> Columns <code>0–10</code> (<code>TripTitle</code> through <code>OverallEndLng</code>) and metadata columns <code>21–23</code> are repeated on every data row. PlainTrip reads trip-level fields from the first data row.</li>
+      <li><strong>Row Grouping &amp; Ordering:</strong> Rows are grouped by integer <code>DayNumber</code> (<code>1, 2, 3, ...</code>) and sorted ascending. Within each day:
+        <ul>
+          <li>Include at most <strong>one</strong> <code>SLEEP</code> row (tonight's hotel/lodging/campground).</li>
+          <li>Include zero or more <code>ATTRACTION</code> rows (sights, landmarks, viewpoints, restaurants, cafes, hikes) in the <strong>exact chronological order</strong> the traveler should visit them.</li>
+          <li>For a free/empty day with no stays and no stops, include one <code>DAY_PLACEHOLDER</code> row so the day tab and <code>DayNotes</code> are preserved.</li>
+        </ul>
+      </li>
+      <li><strong>Coordinates Unlock Offline Features:</strong> Always provide accurate decimal <code>Latitude</code> and <code>Longitude</code> whenever known. Coordinates immediately power offline driving distances, drive-time estimates, route overview maps, and 7-day weather forecasts for <code>SLEEP</code> locations.</li>
+      <li><strong>Never Fabricate <code>PlaceId</code> or Base64 Fields:</strong> Leave <code>PlaceId</code> (col 20), <code>Base64Thumbnail</code> (col 29), and <code>Base64RouteMap</code> (col 30) empty unless you have genuine values. PlainTrip automatically fetches photos and missing details when online.</li>
+    </ol>
+
+    <h2>2. Exact Header Row (32 Columns)</h2>
+    <div class="code-wrap">
+      <button class="copy-btn" type="button" onclick="copyCode('csv-header', this)">Copy</button>
+      <pre id="csv-header"><code>TripTitle,StartDate,EndDate,OverallStartName,OverallStartAddress,OverallStartLat,OverallStartLng,OverallEndName,OverallEndAddress,OverallEndLat,OverallEndLng,DayNumber,DayDate,ItemType,TimeOfDay,Name,Address,Latitude,Longitude,Notes,PlaceId,Revision,LastModifiedBy,LastModifiedTime,DurationMinutes,BookingStatus,DayNotes,OpeningHours,PlaceSummary,Base64Thumbnail,Base64RouteMap,PhoneNumber</code></pre>
+    </div>
+
+    <h2>3. Column-by-Column Schema Reference</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Column Name</th>
+            <th>Status</th>
+            <th>Type / Allowed Values</th>
+            <th>Description &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>0</code></td>
+            <td><code>TripTitle</code></td>
+            <td><span class="badge-req">Required</span></td>
+            <td>String (max 50 chars)</td>
+            <td>Name of the trip (e.g., <code>Utah Parks Weekend</code>). Repeated on every row.</td>
+          </tr>
+          <tr>
+            <td><code>1</code></td>
+            <td><code>StartDate</code></td>
+            <td><span class="badge-rec">Recommended</span></td>
+            <td><code>YYYY-MM-DD</code></td>
+            <td>ISO start date of Day 1 (e.g., <code>2026-09-12</code>). Used for day-of-week opening hours and weather.</td>
+          </tr>
+          <tr>
+            <td><code>2</code></td>
+            <td><code>EndDate</code></td>
+            <td><span class="badge-rec">Recommended</span></td>
+            <td><code>YYYY-MM-DD</code></td>
+            <td>ISO end date of the final day (e.g., <code>2026-09-13</code>).</td>
+          </tr>
+          <tr>
+            <td><code>3</code></td>
+            <td><code>OverallStartName</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>String</td>
+            <td>Trip starting point name (home, airport, rental pickup). Used to calculate Day 1's first driving leg.</td>
+          </tr>
+          <tr>
+            <td><code>4</code></td>
+            <td><code>OverallStartAddress</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>String</td>
+            <td>Full address of the trip starting point (quote if it contains commas).</td>
+          </tr>
+          <tr>
+            <td><code>5</code></td>
+            <td><code>OverallStartLat</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Decimal (<code>-90..90</code>)</td>
+            <td>Latitude of overall start location.</td>
+          </tr>
+          <tr>
+            <td><code>6</code></td>
+            <td><code>OverallStartLng</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Decimal (<code>-180..180</code>)</td>
+            <td>Longitude of overall start location.</td>
+          </tr>
+          <tr>
+            <td><code>7</code></td>
+            <td><code>OverallEndName</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>String</td>
+            <td>Trip ending point name (home, return airport). Used to calculate the final day's closing driving leg.</td>
+          </tr>
+          <tr>
+            <td><code>8</code></td>
+            <td><code>OverallEndAddress</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>String</td>
+            <td>Full address of the trip ending point.</td>
+          </tr>
+          <tr>
+            <td><code>9</code></td>
+            <td><code>OverallEndLat</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Decimal (<code>-90..90</code>)</td>
+            <td>Latitude of overall end location.</td>
+          </tr>
+          <tr>
+            <td><code>10</code></td>
+            <td><code>OverallEndLng</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Decimal (<code>-180..180</code>)</td>
+            <td>Longitude of overall end location.</td>
+          </tr>
+          <tr>
+            <td><code>11</code></td>
+            <td><code>DayNumber</code></td>
+            <td><span class="badge-req">Required</span></td>
+            <td>Integer &ge; <code>1</code></td>
+            <td>1-based day index (<code>1</code>, <code>2</code>, <code>3</code>, ...). Rows are grouped and ordered by this number.</td>
+          </tr>
+          <tr>
+            <td><code>12</code></td>
+            <td><code>DayDate</code></td>
+            <td><span class="badge-rec">Recommended</span></td>
+            <td><code>YYYY-MM-DD</code></td>
+            <td>ISO date for this day. If left empty, PlainTrip computes <code>StartDate + (DayNumber - 1)</code> automatically.</td>
+          </tr>
+          <tr>
+            <td><code>13</code></td>
+            <td><code>ItemType</code></td>
+            <td><span class="badge-req">Required</span></td>
+            <td><code>SLEEP</code> | <code>ATTRACTION</code> | <code>DAY_PLACEHOLDER</code></td>
+            <td>
+              <strong><code>SLEEP</code></strong> = nightly lodging (max 1 per day).<br />
+              <strong><code>ATTRACTION</code></strong> = any stop, sight, hike, restaurant, or break (multiple per day, ordered top-to-bottom).<br />
+              <strong><code>DAY_PLACEHOLDER</code></strong> = empty day with no sleep/stops.
+            </td>
+          </tr>
+          <tr>
+            <td><code>14</code></td>
+            <td><code>TimeOfDay</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Canonical keyword or clock time</td>
+            <td>
+              Used on <code>ATTRACTION</code> rows (leave empty on <code>SLEEP</code>).<br />
+              <strong>Canonical keywords</strong> (auto-translated in all 10 app languages):
+              <code>Morning</code>, <code>Noon</code>, <code>Afternoon</code>, <code>Evening</code>,
+              <code>Breakfast</code>, <code>Coffee</code>, <code>Lunch</code>, <code>Dinner</code>.<br />
+              <strong>Exact times:</strong> <code>09:30 AM</code>, <code>01:45 PM</code>, or <code>13:45</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><code>15</code></td>
+            <td><code>Name</code></td>
+            <td><span class="badge-req">Required*</span></td>
+            <td>String</td>
+            <td>Name of the stop or place to sleep (*empty on <code>DAY_PLACEHOLDER</code> rows).</td>
+          </tr>
+          <tr>
+            <td><code>16</code></td>
+            <td><code>Address</code></td>
+            <td><span class="badge-rec">Recommended</span></td>
+            <td>String</td>
+            <td>Full street, city, state/region, postal code, and country. Wrap in quotes when containing commas.</td>
+          </tr>
+          <tr>
+            <td><code>17</code></td>
+            <td><code>Latitude</code></td>
+            <td><span class="badge-rec">Recommended</span></td>
+            <td>Decimal (<code>-90..90</code>)</td>
+            <td>WGS84 latitude. Required for offline distance calculation, route map pins, and weather forecasts.</td>
+          </tr>
+          <tr>
+            <td><code>18</code></td>
+            <td><code>Longitude</code></td>
+            <td><span class="badge-rec">Recommended</span></td>
+            <td>Decimal (<code>-180..180</code>)</td>
+            <td>WGS84 longitude.</td>
+          </tr>
+          <tr>
+            <td><code>19</code></td>
+            <td><code>Notes</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Single-line String</td>
+            <td>Tips, confirmation codes, parking info, or reminders for this stop or lodging. No raw newlines.</td>
+          </tr>
+          <tr>
+            <td><code>20</code></td>
+            <td><code>PlaceId</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Google Place ID</td>
+            <td>Leave empty if unknown. Do <strong>not</strong> guess or fabricate.</td>
+          </tr>
+          <tr>
+            <td><code>21</code></td>
+            <td><code>Revision</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Integer (default <code>1</code>)</td>
+            <td>Monotonic version counter used for conflict detection. Use <code>1</code> for newly generated trips.</td>
+          </tr>
+          <tr>
+            <td><code>22</code></td>
+            <td><code>LastModifiedBy</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>String</td>
+            <td>Creator identifier (e.g., <code>AI Agent</code> or <code>PlainTrip</code>).</td>
+          </tr>
+          <tr>
+            <td><code>23</code></td>
+            <td><code>LastModifiedTime</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td><code>YYYY-MM-DD HH:mm:ss</code></td>
+            <td>Local or UTC timestamp of generation (e.g., <code>2026-09-01 10:00:00</code>).</td>
+          </tr>
+          <tr>
+            <td><code>24</code></td>
+            <td><code>DurationMinutes</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Integer &gt; <code>0</code></td>
+            <td>Planned visit length in minutes on <code>ATTRACTION</code> rows (e.g., <code>45</code>, <code>90</code>, <code>120</code>). Leave empty on <code>SLEEP</code>.</td>
+          </tr>
+          <tr>
+            <td><code>25</code></td>
+            <td><code>BookingStatus</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td><code>RESERVED</code> | <code>NEEDS_BOOKING</code> | <code>NONE</code> (or empty)</td>
+            <td>Displayed as a colored badge on Stop and Place to Sleep cards and in exported PDFs.</td>
+          </tr>
+          <tr>
+            <td><code>26</code></td>
+            <td><code>DayNotes</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Single-line String</td>
+            <td>Overall plan or summary for the day. Repeat on all rows of that day (or put on the first row of that day). No raw newlines.</td>
+          </tr>
+          <tr>
+            <td><code>27</code></td>
+            <td><code>OpeningHours</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Semicolon-separated weekday strings</td>
+            <td>
+              Format: <code>Monday: 9:00 AM - 5:00 PM; Tuesday: 9:00 AM - 5:00 PM; Wednesday: Closed; ...</code><br />
+              PlainTrip matches the scheduled day of week and highlights <code>Closed</code> in red. Leave empty if unsure.
+            </td>
+          </tr>
+          <tr>
+            <td><code>28</code></td>
+            <td><code>PlaceSummary</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>Single-line String</td>
+            <td>Short 1-sentence description of the venue or attraction.</td>
+          </tr>
+          <tr>
+            <td><code>29</code></td>
+            <td><code>Base64Thumbnail</code></td>
+            <td><span class="badge-opt">Internal</span></td>
+            <td>Base64 JPEG (leave empty)</td>
+            <td>Managed automatically by PlainTrip's Full Offline Mode. Leave empty when generating CSVs.</td>
+          </tr>
+          <tr>
+            <td><code>30</code></td>
+            <td><code>Base64RouteMap</code></td>
+            <td><span class="badge-opt">Internal</span></td>
+            <td>Base64 JPEG (leave empty)</td>
+            <td>Managed automatically by PlainTrip's Full Offline Mode (stored on row 1 only). Leave empty when generating CSVs.</td>
+          </tr>
+          <tr>
+            <td><code>31</code></td>
+            <td><code>PhoneNumber</code></td>
+            <td><span class="badge-opt">Optional</span></td>
+            <td>String</td>
+            <td>Phone number (e.g., <code>+1 435-772-3366</code>). Enables 1-tap dialer in the app and prints on PDF travel books.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-warn">
+      <strong>Common Pitfalls to Avoid:</strong>
+      <ul>
+        <li><strong>Unquoted commas in addresses or notes:</strong> Writing <code>Springdale, UT</code> without quotes shifts every column after it. Always quote: <code>"147 Zion Park Blvd, Springdale, UT 84767"</code>.</li>
+        <li><strong>Multiline notes:</strong> Never insert a real line break inside a quoted cell — keep every row on one line.</li>
+        <li><strong>Multiple <code>SLEEP</code> rows per day:</strong> PlainTrip supports one place to sleep per day. If two <code>SLEEP</code> rows share the same <code>DayNumber</code>, only the last one is kept.</li>
+        <li><strong>Wrong <code>ItemType</code> values:</strong> Use <code>ATTRACTION</code> for restaurants, cafes, viewpoints, trails, and museums (there is no <code>FOOD</code> or <code>RESTAURANT</code> item type — use <code>TimeOfDay</code> values like <code>Breakfast</code>, <code>Coffee</code>, <code>Lunch</code>, or <code>Dinner</code> instead!).</li>
+      </ul>
+    </div>
+
+    <h2>4. Complete Valid Example (2-Day Road Trip)</h2>
+    <p>Every row below has all 32 columns properly aligned and can be imported directly into PlainTrip:</p>
+    <div class="code-wrap">
+      <button class="copy-btn" type="button" onclick="copyCode('csv-example', this)">Copy CSV</button>
+      <pre id="csv-example"><code>TripTitle,StartDate,EndDate,OverallStartName,OverallStartAddress,OverallStartLat,OverallStartLng,OverallEndName,OverallEndAddress,OverallEndLat,OverallEndLng,DayNumber,DayDate,ItemType,TimeOfDay,Name,Address,Latitude,Longitude,Notes,PlaceId,Revision,LastModifiedBy,LastModifiedTime,DurationMinutes,BookingStatus,DayNotes,OpeningHours,PlaceSummary,Base64Thumbnail,Base64RouteMap,PhoneNumber
+Utah Parks Weekend,2026-09-12,2026-09-13,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,1,2026-09-12,SLEEP,,Cable Mountain Lodge,"147 Zion Park Blvd, Springdale, UT 84767",37.1995,-112.9873,"Steps from the Zion pedestrian entrance; free parking.",,1,AI Agent,2026-09-01 10:00:00,,RESERVED,"Drive northeast from Las Vegas into Zion Canyon via Springdale.","Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours","Riverside lodge right beside Zion National Park south entrance.",,,+1 435-772-3366
+Utah Parks Weekend,2026-09-12,2026-09-13,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,1,2026-09-12,ATTRACTION,Morning,Valley of Fire State Park,"29450 Valley of Fire Hwy, Overton, NV 89040",36.4561,-114.5320,"Stop at Fire Wave Trailhead and Rainbow Vista along the scenic detour.",,1,AI Agent,2026-09-01 10:00:00,90,NONE,"Drive northeast from Las Vegas into Zion Canyon via Springdale.","Monday: 7:00 AM - 7:00 PM; Tuesday: 7:00 AM - 7:00 PM; Wednesday: 7:00 AM - 7:00 PM; Thursday: 7:00 AM - 7:00 PM; Friday: 7:00 AM - 7:00 PM; Saturday: 7:00 AM - 7:00 PM; Sunday: 7:00 AM - 7:00 PM","Vibrant red Aztec sandstone formations just off I-15.",,,+1 702-397-2088
+Utah Parks Weekend,2026-09-12,2026-09-13,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,1,2026-09-12,ATTRACTION,Lunch,Oscar's Cafe,"948 Zion Park Blvd, Springdale, UT 84767",37.1889,-112.9996,"Patio seating with canyon views; try the pork carnitas or burgers.",,1,AI Agent,2026-09-01 10:00:00,60,NONE,"Drive northeast from Las Vegas into Zion Canyon via Springdale.","Monday: 7:30 AM - 9:00 PM; Tuesday: 7:30 AM - 9:00 PM; Wednesday: 7:30 AM - 9:00 PM; Thursday: 7:30 AM - 9:00 PM; Friday: 7:30 AM - 9:00 PM; Saturday: 7:30 AM - 9:00 PM; Sunday: 7:30 AM - 9:00 PM","Casual Springdale favorite for hearty Southwest meals.",,,+1 435-772-3232
+Utah Parks Weekend,2026-09-12,2026-09-13,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,1,2026-09-12,ATTRACTION,02:30 PM,Zion Canyon Scenic Drive &amp; Riverside Walk,"1 Zion Park Blvd, Springdale, UT 84767",37.2852,-112.9478,"Ride the free park shuttle to Temple of Sinawava for the paved river trail.",,1,AI Agent,2026-09-01 10:00:00,150,NONE,"Drive northeast from Las Vegas into Zion Canyon via Springdale.","Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours","Iconic towering sandstone cliffs along the Virgin River.",,,+1 435-772-3256
+Utah Parks Weekend,2026-09-12,2026-09-13,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,2,2026-09-13,ATTRACTION,Breakfast,Deep Creek Coffee Company,"932 Zion Park Blvd, Springdale, UT 84767",37.1892,-112.9993,"Grab espresso and breakfast burritos before heading up the highway.",,1,AI Agent,2026-09-01 10:00:00,40,NONE,"Scenic sunrise hike at Canyon Overlook, then return drive to Las Vegas.","Monday: 6:30 AM - 4:00 PM; Tuesday: 6:30 AM - 4:00 PM; Wednesday: 6:30 AM - 4:00 PM; Thursday: 6:30 AM - 4:00 PM; Friday: 6:30 AM - 4:00 PM; Saturday: 6:30 AM - 4:00 PM; Sunday: 6:30 AM - 4:00 PM","Locally roasted coffee and fresh pastries in Springdale.",,,+1 435-772-0411
+Utah Parks Weekend,2026-09-12,2026-09-13,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,Las Vegas Harry Reid Airport,"5757 Wayne Newton Blvd, Las Vegas, NV 89119",36.0840,-115.1537,2,2026-09-13,ATTRACTION,08:30 AM,Canyon Overlook Trail,"Zion-Mount Carmel Hwy, Hurricane, UT 84737",37.2134,-112.9412,"1-mile round-trip trail just east of the tunnel with dramatic Pine Creek views.",,1,AI Agent,2026-09-01 10:00:00,75,NEEDS_BOOKING,"Scenic sunrise hike at Canyon Overlook, then return drive to Las Vegas.","Monday: Open 24 hours; Tuesday: Open 24 hours; Wednesday: Open 24 hours; Thursday: Open 24 hours; Friday: Open 24 hours; Saturday: Open 24 hours; Sunday: Open 24 hours","Short rocky trail leading to one of Zion's best viewpoints.",,,</code></pre>
+    </div>
+
+    <h2>5. Ready-to-Use Prompt for ChatGPT, Claude, or Gemini</h2>
+    <p>Copy and paste this prompt into any AI assistant and fill in your trip details:</p>
+    <div class="code-wrap">
+      <button class="copy-btn" type="button" onclick="copyCode('ai-prompt', this)">Copy Prompt</button>
+      <pre id="ai-prompt"><code>Read the PlainTrip CSV specification at:
+https://tesseractsoft26.github.io/plaintrip-site/csv-spec.html
+
+Plan a [NUMBER]-day road trip from [START CITY] to [END CITY] starting on [YYYY-MM-DD].
+Interests: [e.g., scenic overlooks, national parks, local food, coffee shops, easy hikes].
+
+Output ONLY a valid, downloadable PlainTrip .csv file following all 32 columns of the spec:
+- Include realistic driving order, accurate Latitude &amp; Longitude, full quoted addresses, DurationMinutes, BookingStatus, PhoneNumber (if known), and concise single-line Notes and DayNotes.
+- Use ItemType=SLEEP (max 1 per day) for nightly stays and ItemType=ATTRACTION for all sights and meals.
+- Keep every row strictly on one line (no raw line breaks inside quotes) and leave PlaceId, Base64Thumbnail, and Base64RouteMap blank.</code></pre>
+    </div>
+
+    <h2>6. How to Load an AI-Generated CSV into PlainTrip</h2>
+    <ol>
+      <li>Save the AI's output as a plain text file ending in <code>.csv</code> (for example, <code>Utah_Parks_Weekend.csv</code>).</li>
+      <li>Open <strong>PlainTrip</strong> on your Android phone or tablet.</li>
+      <li>Tap <strong>Open Trip (.csv)</strong> on the Home screen and pick your file — or drop it directly into your configured PlainTrip projects folder.</li>
+    </ol>
+
+    <footer>
+      &copy; 2026 TesseractSoft &middot;
+      <a href="./index.html">PlainTrip Home</a> &middot;
+      <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+      <a href="mailto:tesseractsoft26@gmail.com">tesseractsoft26@gmail.com</a>
+    </footer>
+  </main>
+
+  <script>
+    function copyCode(elementId, btn) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
